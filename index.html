@@ -34,7 +34,7 @@ section{margin-top:34px}
 p{margin:0 0 10px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--paper);padding:0 7px;border-radius:2px;text-decoration:none;font-size:14px;line-height:1.6}
 .hv{font-weight:700;text-decoration:none;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .2s;background:none;border:0;padding:0;font-family:inherit;font-size:inherit;color:inherit}
-#hi{cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);font-weight:700}#hi:hover{color:var(--red);text-decoration-color:var(--red)}
+.lnk{cursor:pointer;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}.lnk:hover,.lnk:focus-visible{color:var(--red)}html{scroll-behavior:smooth}#hi{cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);font-weight:700}#hi:hover{color:var(--red);text-decoration-color:var(--red)}
 #tip{position:fixed;left:0;top:0;z-index:60;background:var(--ink);color:#ecdcae;border-radius:3px;padding:10px 14px 8px;box-shadow:0 8px 24px rgba(40,25,5,.4);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s;pointer-events:none;text-align:center;max-width:min(340px,92vw)}
 #tip.on{opacity:1;transform:none}
 #tip .cs{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px}
@@ -105,11 +105,11 @@ h1.nm{margin:0;font-weight:400}
 <div class=line>ships small tools really <span class=fast id=fast tabindex=0 role=button aria-label="play the fast animation">fast.<span class=trn id=trn><svg class=tr viewBox="0 0 64 16" aria-hidden="true"><g transform="translate(64 0) scale(-1 1)" fill="none" stroke="#2a2114" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12c0-1 1-2 4-3.5C12 5.5 20 4 28 4h30c3 0 4.500 1.500 4.500 4v4H2z" fill="#e8d8a8"/><path d="M13 6.300h8M25 6.300h8M37 6.300h8M49 6.300h7"/><path d="M2 10.500h60" stroke="#8c2f1b"/><path d="M8 15.300h4M20 15.300h4M40 15.300h4M52 15.300h4"/></g></svg></span></span></div>
 
 <section><h2>today</h2>
-<p>I'm a third-year B.Tech student in AI &amp; ML at <a class=chip href="https://www.google.com/search?q=Shri+Ram+College+of+Engineering+and+Management+Gwalior" target=_blank rel=noopener>&#10026; SRCEM</a>, building <b class=hv data-t=tools>tools</b> and shipping <b class=hv data-t=oss>open source</b> in public.</p>
-<p>I'm founder and VP of <b class=hv data-t=aitsc>AITSC</b>, and I hosted and anchored <b class=hv data-t=gs>Gyaan Setu</b>.</p>
-<p>I also published a sole-author <b class=hv data-t=paper>paper</b> and make tech <b class=hv data-t=video>videos</b> for YouTube. Or just <button class=hv id=hi>say hi</button>.</p></section>
+<p>I'm a third-year B.Tech student in AI &amp; ML at <a class=chip href="https://www.google.com/search?q=Shri+Ram+College+of+Engineering+and+Management+Gwalior" target=_blank rel=noopener>&#10026; SRCEM</a>, building <a class="hv lnk" href="#pl">tools</a> and shipping <a class="hv lnk" href="https://github.com/search?q=author%3Aajaycodesitbetter+is%3Apr+is%3Amerged&type=pullrequests" target=_blank rel=noopener>open source</a> in public.</p>
+<p>I'm founder and VP of <a class="hv lnk" href="https://www.instagram.com/ai.tsc/" target=_blank rel=noopener>AITSC</a>, and I hosted and anchored <b>Gyaan Setu</b>.</p>
+<p>I also published a sole-author <a class="hv lnk" href="#sr">paper</a> and make tech <b>videos</b> for YouTube. Or just <button class=hv id=hi>say hi</button>.</p></section>
 
-<section><h2>service record</h2><div class=rec>
+<section id=sr><h2>service record</h2><div class=rec>
 <div><b>AITSC</b><span>founder / vice president</span></div>
 <div><b>open directory</b><span>11 merged pull requests</span></div>
 <div><b>NCETEM-I</b><span>paper author (MAICM)</span></div>
