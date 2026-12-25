@@ -114,7 +114,7 @@ h1.nm{margin:0;font-weight:400}
 <div><b>open directory</b><span>11 merged pull requests</span></div>
 <div><b>NCETEM-I</b><span>paper author (MAICM)</span></div>
 <div><b>SRCEM</b><span>B.Tech AI &amp; ML, 2024 to 2028</span></div></div>
-<p class=pr>last merged PR: <span id=pr>retrieving...</span></p></section>
+<p class=pr>last merged PR: <span id=pr><a href="https://github.com/meshery/meshery/pull/25381" target=_blank rel=noopener>#25381</a> in meshery/meshery, merged 18 Dec 2026</span></p></section>
 
 <section><h2>field projects</h2><div id=pl></div></section>
 
@@ -179,6 +179,6 @@ document.addEventListener('click',hide);addEventListener('scroll',hide,{passive:
 const dlg=$('#dlg');$('#hi').onclick=()=>{dlg.classList.add('on');$('#dm').focus()};$('#dc').onclick=()=>dlg.classList.remove('on');dlg.onclick=e=>{if(e.target===dlg)dlg.classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape')dlg.classList.remove('on')});
 $('#df').onsubmit=e=>{e.preventDefault();const em=$('#de').value.trim();const body=$('#dm').value.trim()+(em?`\n\nMy email: ${em}`:'');location.href='mailto:hey@ajaymathuriya.com?subject='+encodeURIComponent('Hello from your site')+'&body='+encodeURIComponent(body);dlg.classList.remove('on')};
-fetch('https://api.github.com/search/issues?q=author:ajaycodesitbetter+type:pr+is:merged+-user:ajaycodesitbetter&sort=updated&per_page=1').then(r=>r.json()).then(j=>{const x=j.items&&j.items[0];if(!x)throw 0;const repo=x.repository_url.split('/').slice(-2).join('/');$('#pr').innerHTML=`<a href="${x.html_url}" target=_blank rel=noopener>${x.title}</a> in ${repo}`}).catch(()=>{$('#pr').innerHTML='<a href="https://github.com/ajaycodesitbetter" target=_blank rel=noopener>see github</a>'});
+fetch('https://api.github.com/search/issues?q=author%3Aajaycodesitbetter+type%3Apr+is%3Amerged&per_page=100').then(r=>{if(!r.ok)throw new Error('GitHub API request failed');return r.json()}).then(j=>{const x=(j.items||[]).filter(i=>i.pull_request&&i.pull_request.merged_at).sort((a,b)=>Date.parse(b.pull_request.merged_at)-Date.parse(a.pull_request.merged_at))[0];if(!x)throw new Error('No merged pull requests found');const issueUrl=new URL(x.html_url),repoUrl=new URL(x.repository_url);if(issueUrl.hostname!=='github.com'||repoUrl.hostname!=='api.github.com')throw new Error('Unexpected GitHub API URL');const repo=repoUrl.pathname.split('/').filter(Boolean).slice(-2).join('/');if(!repo)throw new Error('Missing repository name');const mergedAt=new Date(x.pull_request.merged_at);if(Number.isNaN(mergedAt.getTime()))throw new Error('Missing merge date');const link=document.createElement('a');link.href=issueUrl.href;link.target='_blank';link.rel='noopener';link.textContent=`${x.title} (#${x.number})`;const date=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(mergedAt);$('#pr').replaceChildren(link,document.createTextNode(` in ${repo}, merged ${date}`))}).catch(()=>{});
 new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.2}).observe($('#sg'));
 </script><script src=chat.js></script></html>
